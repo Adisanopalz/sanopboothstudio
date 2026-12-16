@@ -216,6 +216,14 @@
           <span id="poseGuideLabel" class="mt-1 px-3 py-0.5 rounded-full bg-black/60 text-[11px] font-semibold text-amber-300 border border-amber-400/30">Pose: Solo Peace</span>
         </div>
 
+        <!-- Overlay Bayangan Clone Pose (Sisi Kiri) -->
+        <div id="cloneGhostOverlay" class="absolute inset-0 pointer-events-none hidden z-10 flex">
+          <canvas id="cloneGhostCanvas" class="w-1/2 h-full object-cover opacity-65 border-r-2 border-dashed border-rose-400"></canvas>
+          <div class="w-1/2 h-full flex items-center justify-center">
+            <span class="px-3 py-1 rounded-full bg-rose-500/85 text-white text-xs font-bold shadow-lg animate-bounce">Pindah ke Sisi Ini! 👉</span>
+          </div>
+        </div>
+
         <!-- Overlay Angka Hitung Mundur -->
         <div id="countdownOverlay" class="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex flex-col items-center justify-center hidden z-20">
           <span id="countdownNumber" class="text-7xl sm:text-9xl font-black text-white drop-shadow-[0_4px_24px_rgba(244,63,94,0.8)] animate-pop">3</span>
@@ -253,6 +261,14 @@
           </div>
 
           <div class="flex items-center gap-2 pointer-events-auto">
+            <!-- Toggle Clap / Voice Shutter Hands-Free -->
+            <button id="btnToggleVoiceShutter" title="Tepuk Tangan / Suara untuk Jepret" class="px-2.5 py-1.5 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/10 text-zinc-300 text-xs font-semibold flex items-center gap-1.5 transition">
+              <span>🎤</span>
+              <span id="voiceShutterLabel" class="hidden sm:inline">Clap: Off</span>
+              <span id="voiceMeterBar" class="w-1.5 h-3 rounded-full bg-zinc-600 overflow-hidden flex items-end">
+                <span id="voiceMeterFill" class="w-full bg-emerald-400 transition-all duration-75" style="height: 0%"></span>
+              </span>
+            </button>
             <!-- Toggle Screen Ring Light -->
             <button id="btnToggleRingLight" title="Lampu Ring Light Layar" class="px-2.5 py-1.5 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/10 text-zinc-300 text-xs font-semibold flex items-center gap-1 transition">
               <span>💡</span>
@@ -307,6 +323,12 @@
           <span>Jepret 1 Slot</span>
         </button>
 
+        <!-- Tombol Split-Frame Clone Pose -->
+        <button id="btnCaptureClone" title="Foto Kembar Kiri + Kanan dalam 1 Frame" class="w-full sm:w-auto py-3.5 px-4 rounded-2xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 font-bold text-sm flex items-center justify-center gap-1.5 transition active:scale-95">
+          <span>👯</span>
+          <span>Clone 2-in-1</span>
+        </button>
+
         <!-- Tombol Upload Manual -->
         <label class="w-full sm:w-auto py-3.5 px-5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer transition active:scale-95">
           <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -357,21 +379,34 @@
           <!-- TAB 1: BINGKAI & WARNA -->
           <div id="tab-frame" class="tab-content space-y-4">
             <div>
-              <label class="block text-xs font-semibold text-zinc-400 mb-2">Warna Polos & Custom Picker</label>
-              <div class="flex flex-wrap items-center gap-2.5" id="solidColorPalette">
-                <button data-color="#ffffff" data-text="#18181b" class="color-swatch w-8 h-8 rounded-full bg-white border-2 border-rose-500 scale-110 transition shadow-sm" title="Putih Klasik"></button>
-                <button data-color="#18181b" data-text="#ffffff" class="color-swatch w-8 h-8 rounded-full bg-zinc-900 border-2 border-zinc-700 transition" title="Hitam Elegan"></button>
-                <button data-color="#ffe4e6" data-text="#881337" class="color-swatch w-8 h-8 rounded-full bg-rose-100 border-2 border-transparent transition" title="Soft Pink"></button>
-                <button data-color="#fef3c7" data-text="#78350f" class="color-swatch w-8 h-8 rounded-full bg-amber-100 border-2 border-transparent transition" title="Cream Butter"></button>
-                <button data-color="#dcfce7" data-text="#14532d" class="color-swatch w-8 h-8 rounded-full bg-emerald-100 border-2 border-transparent transition" title="Matcha Sage"></button>
-                <button data-color="#e0e7ff" data-text="#1e1b4b" class="color-swatch w-8 h-8 rounded-full bg-indigo-100 border-2 border-transparent transition" title="Periwinkle"></button>
-                <button data-color="#f3e8ff" data-text="#581c87" class="color-swatch w-8 h-8 rounded-full bg-purple-100 border-2 border-transparent transition" title="Lavender"></button>
-                
-                <!-- Custom HTML5 Color Picker -->
-                <label class="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 via-amber-400 to-cyan-400 p-0.5 cursor-pointer flex items-center justify-center shadow-sm" title="Pilih Warna Bebas">
-                  <input type="color" id="customFrameColor" value="#ffffff" class="opacity-0 w-0 h-0 absolute" />
-                  <span class="w-full h-full rounded-full bg-zinc-900/80 flex items-center justify-center text-[11px] font-bold text-white">+</span>
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-xs font-semibold text-zinc-400">Tema & Motif Estetik</label>
+                <button id="btnChameleonSync" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 hover:brightness-125 transition flex items-center gap-1">
+                  <span>🦎</span> Chameleon Auto-Warna
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-2" id="patternSelector">
+                <button data-pattern="solid" class="pattern-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-rose-500/20 border border-rose-500 text-rose-300 transition">Polos</button>
+                <button data-pattern="gradient-y2k" class="pattern-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-zinc-800 border border-zinc-700 text-zinc-300 hover:bg-zinc-700 transition">Y2K Aura</button>
+                <button data-pattern="gradient-sunset" class="pattern-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-zinc-800 border border-zinc-700 text-zinc-300 hover:bg-zinc-700 transition">Sunset</button>
+                <button data-pattern="checker" class="pattern-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-zinc-800 border border-zinc-700 text-zinc-300 hover:bg-zinc-700 transition">Checkerboard</button>
+                <button data-pattern="dots" class="pattern-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-zinc-800 border border-zinc-700 text-zinc-300 hover:bg-zinc-700 transition">Polkadot</button>
+                <button data-pattern="starry" class="pattern-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-zinc-800 border border-zinc-700 text-zinc-300 hover:bg-zinc-700 transition">Starry Night</button>
+              </div>
+            </div>
+
+            <!-- Efek Foil Hologram Photocard & Logo Event Kustom -->
+            <div class="pt-2 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
+              <label class="flex items-center gap-2 text-xs font-semibold text-zinc-200 cursor-pointer">
+                <input type="checkbox" id="toggleHoloFoil" class="rounded accent-rose-500" />
+                <span>💎 Foil Hologram Photocard</span>
+              </label>
+              <div class="flex items-center gap-1.5">
+                <label class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-[11px] font-semibold text-zinc-200 cursor-pointer transition">
+                  <span>🏷️ Logo Event</span>
+                  <input type="file" id="inputCustomLogo" accept="image/*" class="hidden" />
                 </label>
+                <button id="btnClearLogo" class="hidden px-2 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-[11px] font-bold">✕</button>
               </div>
             </div>
 
@@ -543,44 +578,20 @@
                 <option value="Y2K DIGITAL BOOTH">Y2K DIGITAL BOOTH</option>
               </select>
             </div>
-          </div>
 
-          <!-- TAB 4: FILTER WARNA FOTO -->
-          <div id="tab-filter" class="tab-content hidden space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-zinc-400 mb-2">Pilih Efek Tone Foto (Live & Hasil)</label>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="panelFilterGrid">
-                <button data-filter="none" class="panel-filter-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-rose-500 text-white transition">Normal</button>
-                <button data-filter="vintage" class="panel-filter-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">Retro 90s</button>
-                <button data-filter="grayscale" class="panel-filter-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">B&W Noir</button>
-                <button data-filter="warm" class="panel-filter-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">Golden Hour</button>
-                <button data-filter="cool" class="panel-filter-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">Cool Seoul</button>
-                <button data-filter="soft" class="panel-filter-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">Soft Glow</button>
-              </div>
-            </div>
-
-            <!-- Pengaturan Cahaya & Warna Manual -->
-            <div class="pt-2 border-t border-zinc-800/80 space-y-2.5">
+            <!-- Generator QR Code Kenangan (Lagu Spotify / Link / Pesan Rahasia) -->
+            <div class="pt-2 border-t border-zinc-800/80 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-zinc-300">Atur Cahaya Manual</span>
-                <button id="btnResetAdjustments" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300">Reset</button>
+                <span class="text-xs font-semibold text-zinc-200">📱 Sematkan QR Code Kenangan</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="toggleQrStamp" class="sr-only peer">
+                  <div class="w-9 h-5 bg-zinc-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-rose-500"></div>
+                </label>
               </div>
-              <div class="grid grid-cols-3 gap-2.5">
-                <div>
-                  <label class="text-[11px] text-zinc-400 block mb-1">Cerah: <span id="valBrightness">100%</span></label>
-                  <input type="range" id="rangeBrightness" min="70" max="140" value="100" class="w-full accent-rose-500" />
-                </div>
-                <div>
-                  <label class="text-[11px] text-zinc-400 block mb-1">Kontras: <span id="valContrast">100%</span></label>
-                  <input type="range" id="rangeContrast" min="70" max="140" value="100" class="w-full accent-rose-500" />
-                </div>
-                <div>
-                  <label class="text-[11px] text-zinc-400 block mb-1">Warna: <span id="valSaturation">100%</span></label>
-                  <input type="range" id="rangeSaturation" min="0" max="180" value="100" class="w-full accent-rose-500" />
-                </div>
-              </div>
-
-              <div class="flex items-center gap-4 pt-1">
+              <input type="text" id="inputQrData" maxlength="50" value="https://open.spotify.com" placeholder="Link lagu Spotify, IG, atau pesan..." class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-rose-500 hidden" />
+            </div>
+          </div>
+              <div class="flex flex-wrap items-center gap-4 pt-1">
                 <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
                   <input type="checkbox" id="toggleFilmGrain" class="rounded accent-rose-500" />
                   <span>Vintage Film Grain</span>
@@ -589,19 +600,16 @@
                   <input type="checkbox" id="toggleVignette" class="rounded accent-rose-500" />
                   <span>Vignette Klasik</span>
                 </label>
+                <label class="flex items-center gap-2 text-xs text-amber-300 font-semibold cursor-pointer">
+                  <input type="checkbox" id="toggleFisheye05x" class="rounded accent-rose-500" />
+                  <span>🐟 Lensa 0.5x Fisheye</span>
+                </label>
+                <label class="flex items-center gap-2 text-xs text-rose-300 font-semibold cursor-pointer">
+                  <input type="checkbox" id="toggleCamcorderHud" class="rounded accent-rose-500" />
+                  <span>📼 1998 MiniDV HUD</span>
+                </label>
               </div>
             </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Area Live Preview Hasil Photobooth Strip -->
-      <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center">
-        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Live Preview</span>
-            <span id="canvasModeBadge" class="px-2 py-0.5 rounded-md bg-zinc-800 text-[10px] font-semibold text-zinc-300">Geser Stiker</span>
           </div>
           
           <!-- Toggle Mode Cetak: 1 Strip vs 2x Twin Print -->
@@ -617,14 +625,18 @@
         </div>
 
         <!-- Tombol Aksi Unduh & Salin di Bawah Preview -->
-        <div class="mt-4 w-full flex flex-col sm:flex-row gap-2.5">
-          <button id="btnDownloadBottom" class="flex-1 py-3 px-5 rounded-2xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
+        <div class="mt-4 w-full flex flex-col sm:flex-row gap-2">
+          <button id="btnDownloadBottom" class="flex-1 py-3 px-4 rounded-2xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
             </svg>
-            <span>Unduh Strip HD</span>
+            <span>Unduh PNG HD</span>
           </button>
-          <button id="btnCopyBottom" class="py-3 px-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-bold text-sm transition flex items-center justify-center gap-2 active:scale-95">
+          <button id="btnExportMotionStrip" class="py-3 px-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-fuchsia-500/20 transition flex items-center justify-center gap-1.5 active:scale-95">
+            <span>🎬</span>
+            <span>Strip Animasi</span>
+          </button>
+          <button id="btnCopyBottom" class="py-3 px-3.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 active:scale-95">
             <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/>
             </svg>
@@ -690,160 +702,424 @@
       filmStamp: 'none',
       twinPrint: false,
 
+      // 7 Fitur Inovatif Baru
+      chameleonColors: ['#fbcfe8', '#a5f3fc'],
+      holoFoil: false,
+      customLogoImg: null,
+      showQrStamp: false,
+      qrData: 'https://open.spotify.com',
+      fisheye05x: false,
+      camcorderHud: false,
+      voiceShutterActive: false,
+      motionPhase: 0,
+
       // Pengaturan Cahaya & Efek Film Manual
-      brightness: 100,
-      contrast: 100,
-      saturation: 100,
-      filmGrain: false,
-      vignette: false,
-
-      // Mode Interaksi Canvas ('sticker' | 'doodle') & Coret-Coret
-      activeTab: 'frame',
-      doodles: [], // { color, size, points: [{x, y}] }
-      isDrawingDoodle: false,
-      doodleColor: '#f43f5e',
-      doodleSize: 8,
-
-      // Kustomisasi Stiker
-      stickers: [], // { id, emoji, x (0..1), y (0..1), scale, rotation }
-      selectedStickerId: null,
-      isDraggingSticker: false,
-      dragOffset: { x: 0, y: 0 }
-    };
-
-    const POSE_GUIDES = [
-      { label: 'Off', svg: '' },
-      {
-        label: 'Pose: Solo Peace & Tilt',
-        svg: `<svg class="w-44 h-44" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4">
-                <circle cx="100" cy="65" r="32"/>
-                <path d="M50 185 C50 130, 150 130, 150 185"/>
-                <path d="M138 115 L152 85 M152 118 L162 88" stroke-linecap="round"/>
-              </svg>`
-      },
-      {
-        label: 'Pose: Couple / Bestie Heart',
-        svg: `<svg class="w-60 h-44" viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4">
-                <circle cx="85" cy="70" r="28"/>
-                <path d="M35 185 C35 135, 135 135, 135 185"/>
-                <circle cx="175" cy="70" r="28"/>
-                <path d="M125 185 C125 135, 225 135, 225 185"/>
-                <path d="M130 112 C122 100, 108 108, 130 126 C152 108, 138 100, 130 112 Z" fill="rgba(244,63,94,0.35)"/>
-              </svg>`
-      },
-      {
-        label: 'Pose: Close-Up Center',
-        svg: `<svg class="w-48 h-48" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="8 6">
-                <ellipse cx="100" cy="95" rx="52" ry="68"/>
-              </svg>`
-      }
-    ];
-        const pair = gradients[state.photos.length % gradients.length];
-        const grad = tCtx.createLinearGradient(0, 0, 800, 600);
-        grad.addColorStop(0, pair[0]);
-        grad.addColorStop(1, pair[1]);
-        tCtx.fillStyle = grad;
-        tCtx.fillRect(0, 0, 800, 600);
-
-        tCtx.fillStyle = 'rgba(255,255,255,0.9)';
-        tCtx.font = 'bold 42px "Plus Jakarta Sans", sans-serif';
-        tCtx.textAlign = 'center';
-        tCtx.fillText(`POSE #${state.photos.length + 1} ✨`, 400, 290);
-        tCtx.font = '22px "Space Mono", monospace';
-        tCtx.fillText('Unggah foto atau aktifkan kamera', 400, 340);
-      }
-
-      return tempCanvas;
+// ... existing code ... -->
+    function updateCaptureButtonsState() {
+      const btnAuto = document.getElementById('btnCaptureAuto');
+      const btnSingle = document.getElementById('btnCaptureSingle');
+      const btnClone = document.getElementById('btnCaptureClone');
+      btnAuto.disabled = state.isCapturing;
+      btnSingle.disabled = state.isCapturing;
+      if (btnClone) btnClone.disabled = state.isCapturing;
+      btnAuto.classList.toggle('opacity-50', state.isCapturing);
+      btnSingle.classList.toggle('opacity-50', state.isCapturing);
+      if (btnClone) btnClone.classList.toggle('opacity-50', state.isCapturing);
     }
 
-    // Helper jeda waktu
-    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-    // Menjalankan hitung mundur sebelum jepret
-    async function runCountdown(seconds, labelText) {
-      if (seconds <= 0) return;
-      countdownOverlay.classList.remove('hidden');
-      countdownSubtext.textContent = labelText;
-
-      for (let i = seconds; i > 0; i--) {
-        countdownNumber.textContent = i;
-        countdownNumber.classList.remove('animate-pop');
-        void countdownNumber.offsetWidth;
-        countdownNumber.classList.add('animate-pop');
-        playBeep(i === 1);
-        await sleep(950);
-      }
-
-      countdownOverlay.classList.add('hidden');
-    }
-
-    // Jepret 1 foto ke slot kosong berikutnya
-    async function captureSinglePhoto() {
+    // ==========================================
+    // FITUR INOVATIF 1: SPLIT-FRAME CLONE POSE (2-IN-1)
+    // ==========================================
+    async function captureClonePhoto() {
       if (state.isCapturing) return;
       const maxSlots = LAYOUT_CONFIG[state.layout].count;
-
       if (state.photos.length >= maxSlots) {
-        showToast('Semua slot foto sudah penuh! Hapus salah satu slot untuk memotret ulang.', 'info');
+        showToast('Semua slot foto penuh! Hapus 1 slot untuk memakai Clone Pose.', 'info');
         return;
       }
 
       state.isCapturing = true;
       updateCaptureButtonsState();
 
-      await runCountdown(state.countdown, `Foto ${state.photos.length + 1} dari ${maxSlots}`);
-      
+      // Langkah 1: Jepret Sisi Kiri
+      await runCountdown(state.countdown || 3, 'Clone Langkah 1: Pose di KIRI!');
       playShutterSound();
       triggerFlash();
-      const captured = captureFrameFromVideo();
-      state.photos.push(captured);
+      const leftFull = captureFrameFromVideo();
+
+      // Tampilkan ghost setengah kiri pada viewfinder agar pose kanan presisi
+      const ghostOverlay = document.getElementById('cloneGhostOverlay');
+      const ghostCanvas = document.getElementById('cloneGhostCanvas');
+      ghostCanvas.width = 400;
+      ghostCanvas.height = 600;
+      ghostCanvas.getContext('2d').drawImage(leftFull, 0, 0, 400, 600, 0, 0, 400, 600);
+      ghostOverlay.classList.remove('hidden');
+
+      await sleep(800);
+
+      // Langkah 2: Jepret Sisi Kanan
+      await runCountdown(state.countdown || 3, 'Clone Langkah 2: Pindah ke KANAN!');
+      playShutterSound();
+      triggerFlash();
+      const rightFull = captureFrameFromVideo();
+      ghostOverlay.classList.add('hidden');
+
+      // Gabungkan Kiri + Kanan dengan blending halus di tengah
+      const merged = document.createElement('canvas');
+      merged.width = 800;
+      merged.height = 600;
+      const mCtx = merged.getContext('2d');
+      mCtx.drawImage(leftFull, 0, 0, 412, 600, 0, 0, 412, 600);
+
+      // Feather mask untuk sisi kanan agar sambungan tengah mulus
+      const rightPart = document.createElement('canvas');
+      rightPart.width = 412;
+      rightPart.height = 600;
+      const rCtx = rightPart.getContext('2d');
+      rCtx.drawImage(rightFull, 388, 0, 412, 600, 0, 0, 412, 600);
+      rCtx.globalCompositeOperation = 'destination-in';
+      const feather = rCtx.createLinearGradient(0, 0, 24, 0);
+      feather.addColorStop(0, 'rgba(0,0,0,0)');
+      feather.addColorStop(1, 'rgba(0,0,0,1)');
+      rCtx.fillStyle = feather;
+      rCtx.fillRect(0, 0, 24, 600);
+      rCtx.fillStyle = '#000';
+      rCtx.fillRect(24, 0, 388, 600);
+
+      mCtx.drawImage(rightPart, 388, 0);
+      state.photos.push(merged);
 
       state.isCapturing = false;
       updateCaptureButtonsState();
       updateUI();
-      showToast(`Foto #${state.photos.length} berhasil diambil!`, 'success');
+      showToast('👯 Foto Clone 2-in-1 berhasil digabungkan!', 'success');
     }
 
-    // Jepret beruntun otomatis sesuai jumlah layout
-    async function captureAutoSession() {
-      if (state.isCapturing) return;
-      const maxSlots = LAYOUT_CONFIG[state.layout].count;
+    // ==========================================
+    // FITUR INOVATIF 2: CLAP / VOICE SHUTTER TRIGGER
+    // ==========================================
+    let audioCtxMic = null;
+    let micStream = null;
+    let micAnalyser = null;
+    let voiceRafId = null;
+    let lastClapTimestamp = 0;
 
-      // Jika sudah penuh, mulai sesi baru dari awal
-      if (state.photos.length >= maxSlots) {
-        state.photos = [];
-        updateUI();
+    async function toggleVoiceShutter() {
+      const label = document.getElementById('voiceShutterLabel');
+      const fill = document.getElementById('voiceMeterFill');
+
+      if (state.voiceShutterActive) {
+        state.voiceShutterActive = false;
+        if (voiceRafId) cancelAnimationFrame(voiceRafId);
+        if (micStream) micStream.getTracks().forEach(t => t.stop());
+        label.textContent = 'Clap: Off';
+        fill.style.height = '0%';
+        showToast('Clap / Voice Shutter dimatikan', 'info');
+        return;
       }
 
-      state.isCapturing = true;
-      updateCaptureButtonsState();
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioCtxMic = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtxMic.createMediaStreamSource(micStream);
+        micAnalyser = audioCtxMic.createAnalyser();
+        micAnalyser.fftSize = 256;
+        source.connect(micAnalyser);
 
-      while (state.photos.length < maxSlots) {
-        const currentIdx = state.photos.length + 1;
-        await runCountdown(state.countdown, `Pose ${currentIdx} dari ${maxSlots}`);
-        
-        playShutterSound();
-        triggerFlash();
-        const captured = captureFrameFromVideo();
-        state.photos.push(captured);
-        updateUI();
+        state.voiceShutterActive = true;
+        label.textContent = 'Clap: Aktif';
+        showToast('🎤 Tepuk tangan atau teriak "Cheese!" untuk jepret otomatis!', 'success');
 
-        if (state.photos.length < maxSlots) {
-          await sleep(700); // Jeda singkat antar pose
+        const dataArray = new Uint8Array(micAnalyser.frequencyBinCount);
+        const monitorAudio = () => {
+          if (!state.voiceShutterActive) return;
+          micAnalyser.getByteTimeDomainData(dataArray);
+          let peak = 0;
+          for (let i = 0; i < dataArray.length; i++) {
+            const amp = Math.abs(dataArray[i] - 128) / 128;
+            if (amp > peak) peak = amp;
+          }
+          const pct = Math.min(100, Math.round(peak * 180));
+          fill.style.height = `${pct}%`;
+
+          // Ambang deteksi tepukan / suara keras
+          if (peak > 0.42 && !state.isCapturing && Date.now() - lastClapTimestamp > 2500) {
+            lastClapTimestamp = Date.now();
+            captureSinglePhoto();
+          }
+          voiceRafId = requestAnimationFrame(monitorAudio);
+        };
+        monitorAudio();
+      } catch (err) {
+        showToast('Izin mikrofon diperlukan untuk fitur Clap/Voice Shutter.', 'info');
+      }
+    }
+
+    // ==========================================
+    // FITUR INOVATIF 3: CHAMELEON AUTO-PALETTE SYNC
+    // ==========================================
+    function applyChameleonPalette() {
+      if (!state.photos.length) {
+        showToast('Ambil atau unggah minimal 1 foto dulu untuk analisis warna!', 'info');
+        return;
+      }
+      const sampleCanvas = document.createElement('canvas');
+      sampleCanvas.width = 24;
+      sampleCanvas.height = 24;
+      const sCtx = sampleCanvas.getContext('2d');
+
+      let r1 = 0, g1 = 0, b1 = 0, c1 = 0;
+      let r2 = 0, g2 = 0, b2 = 0, c2 = 0;
+
+      state.photos.forEach(img => {
+        sCtx.drawImage(img, 0, 0, 24, 24);
+        const pixels = sCtx.getImageData(0, 0, 24, 24).data;
+        for (let i = 0; i < pixels.length; i += 4) {
+          const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+          const max = Math.max(r, g, b), min = Math.min(r, g, b);
+          if (max - min > 25) { // Prioritaskan piksel berwarna
+            if (i < pixels.length / 2) {
+              r1 += r; g1 += g; b1 += b; c1++;
+            } else {
+              r2 += r; g2 += g; b2 += b; c2++;
+            }
+          }
+        }
+      });
+
+      const col1 = c1 > 0
+        ? `rgb(${Math.min(255, Math.round(r1 / c1 + 35))}, ${Math.min(255, Math.round(g1 / c1 + 35))}, ${Math.min(255, Math.round(b1 / c1 + 35))})`
+        : '#fbcfe8';
+      const col2 = c2 > 0
+        ? `rgb(${Math.min(255, Math.round(r2 / c2 + 25))}, ${Math.min(255, Math.round(g2 / c2 + 25))}, ${Math.min(255, Math.round(b2 / c2 + 25))})`
+        : '#bae6fd';
+
+      state.framePattern = 'chameleon';
+      state.chameleonColors = [col1, col2];
+      const avgLum = ((r1 / (c1 || 1)) * 0.299 + (g1 / (c1 || 1)) * 0.587 + (b1 / (c1 || 1)) * 0.114);
+      state.textColor = avgLum > 115 ? '#18181b' : '#ffffff';
+      document.getElementById('inputTextColor').value = state.textColor;
+
+      updatePatternButtonsUI('chameleon');
+      renderStripCanvas(false);
+      showToast('🦎 Warna bingkai disinkronkan dengan tone fotomu!', 'success');
+    }
+
+    // ==========================================
+    // FITUR INOVATIF 4: QR CODE MATRIX GENERATOR MURNI (OFFLINE)
+    // ==========================================
+    function generateQrMatrix(text) {
+      // Encoder QR Version 3-L (29x29) deterministic byte-mode generator
+      const size = 29;
+      const grid = Array.from({ length: size }, () => Array(size).fill(null));
+      const isFunc = Array.from({ length: size }, () => Array(size).fill(false));
+
+      const setMod = (r, c, val, func = true) => {
+        if (r >= 0 && r < size && c >= 0 && c < size) {
+          grid[r][c] = val ? 1 : 0;
+          if (func) isFunc[r][c] = true;
+        }
+      };
+
+      // Finder patterns + separators
+      [[0, 0], [0, size - 7], [size - 7, 0]].forEach(([fr, fc]) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const on = r >= 0 && r <= 6 && c >= 0 && c <= 6 &&
+              (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+            setMod(fr + r, fc + c, on);
+          }
+        }
+      });
+
+      // Alignment pattern di (22, 22)
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          setMod(22 + r, 22 + c, Math.max(Math.abs(r), Math.abs(c)) !== 1);
         }
       }
 
-      state.isCapturing = false;
-      updateCaptureButtonsState();
-      showToast('Sesi foto selesai! Silakan kustomisasi bingkai & stikermu.', 'success');
+      // Timing patterns & dark module
+      for (let i = 8; i < size - 8; i++) {
+        setMod(6, i, i % 2 === 0);
+        setMod(i, 6, i % 2 === 0);
+      }
+      setMod(size - 8, 8, true);
+
+      // Reserve format areas
+      for (let i = 0; i < 9; i++) {
+        if (!isFunc[8][i]) setMod(8, i, false);
+        if (!isFunc[i][8]) setMod(i, 8, false);
+      }
+      for (let i = 0; i < 8; i++) {
+        setMod(8, size - 1 - i, false);
+        setMod(size - 1 - i, 8, false);
+      }
+
+      // Encode data bytes (Version 3-L = 55 data codewords + 15 EC codewords)
+      const bytes = Array.from(new TextEncoder().encode(text.slice(0, 52)));
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+      };
+      pushBits(0b0100, 4); // Byte mode
+      pushBits(bytes.length, 8);
+      bytes.forEach(b => pushBits(b, 8));
+      pushBits(0, Math.min(4, 55 * 8 - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataCodewords = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let byte = 0;
+        for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+        dataCodewords.push(byte);
+      }
+      const pads = [0xec, 0x11];
+      let pIdx = 0;
+      while (dataCodewords.length < 55) {
+        dataCodewords.push(pads[pIdx++ % 2]);
+      }
+
+      // Reed-Solomon GF(256) untuk 15 EC codewords
+      const gfMul = (a, b) => {
+        let res = 0;
+        for (let i = 0; i < 8; i++) {
+          if (b & 1) res ^= a;
+          const hi = a & 0x80;
+          a = (a << 1) & 0xff;
+          if (hi) a ^= 0x1d;
+          b >>= 1;
+        }
+        return res;
+      };
+      let poly = [1];
+      let root = 1;
+      for (let i = 0; i < 15; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], root);
+        }
+        poly = next;
+        root = gfMul(root, 2);
+      }
+      const rem = new Array(15).fill(0);
+      dataCodewords.forEach(b => {
+        const factor = b ^ rem.shift();
+        rem.push(0);
+        for (let i = 0; i < 15; i++) rem[i] ^= gfMul(poly[i + 1], factor);
+      });
+
+      const allBits = [];
+      [...dataCodewords, ...rem].forEach(cw => pushBits(cw, 8));
+
+      // Zigzag placement + Mask 0 ((r + c) % 2 === 0)
+      let bitIdx = 0;
+      let upward = true;
+      for (let right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let vert = 0; vert < size; vert++) {
+          const r = upward ? size - 1 - vert : vert;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = right - dx;
+            if (!isFunc[r][c]) {
+              const rawBit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+              const masked = ((r + c) % 2 === 0) ? (rawBit ^ 1) : rawBit;
+              grid[r][c] = masked;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      // Format bits untuk EC Level L + Mask 0 (0x77c4 = 111011111000100)
+      const fmt = 0x77c4;
+      for (let i = 0; i < 6; i++) setMod(8, i, (fmt >> (14 - i)) & 1);
+      setMod(8, 7, (fmt >> 8) & 1);
+      setMod(8, 8, (fmt >> 7) & 1);
+      setMod(7, 8, (fmt >> 6) & 1);
+      for (let i = 0; i < 6; i++) setMod(5 - i, 8, (fmt >> (5 - i)) & 1);
+      for (let i = 0; i < 8; i++) setMod(8, size - 1 - i, (fmt >> i) & 1);
+      for (let i = 0; i < 7; i++) setMod(size - 7 + i, 8, (fmt >> (14 - i)) & 1);
+
+      return grid;
     }
 
-    function updateCaptureButtonsState() {
-      const btnAuto = document.getElementById('btnCaptureAuto');
-      const btnSingle = document.getElementById('btnCaptureSingle');
-      btnAuto.disabled = state.isCapturing;
-      btnSingle.disabled = state.isCapturing;
-      btnAuto.classList.toggle('opacity-50', state.isCapturing);
-      btnSingle.classList.toggle('opacity-50', state.isCapturing);
+    // ==========================================
+    // FITUR INOVATIF 5: LENSA 0.5x FISHEYE & 1998 CAMCORDER HUD
+    // ==========================================
+    function drawImageWithLens(context, img, x, y, w, h) {
+      if (!state.fisheye05x) {
+        drawImageCover(context, img, x, y, w, h);
+        return;
+      }
+      const iw = Math.round(w);
+      const ih = Math.round(h);
+      const srcCanvas = document.createElement('canvas');
+      srcCanvas.width = iw;
+      srcCanvas.height = ih;
+      const sCtx = srcCanvas.getContext('2d');
+      drawImageCover(sCtx, img, 0, 0, iw, ih);
+
+      const srcData = sCtx.getImageData(0, 0, iw, ih);
+      const dstData = context.createImageData(iw, ih);
+      const sBuf = srcData.data;
+      const dBuf = dstData.data;
+
+      const cx = iw / 2;
+      const cy = ih / 2;
+      const maxR = Math.hypot(cx, cy);
+
+      for (let py = 0; py < ih; py++) {
+        for (let px = 0; px < iw; px++) {
+          const nx = (px - cx) / maxR;
+          const ny = (py - cy) / maxR;
+          const r = Math.hypot(nx, ny);
+          // Barrel distortion 0.5x ultra-wide
+          const factor = 0.62 + 0.48 * (r * r);
+          const sx = Math.min(iw - 1, Math.max(0, Math.round(cx + nx * factor * maxR)));
+          const sy = Math.min(ih - 1, Math.max(0, Math.round(cy + ny * factor * maxR)));
+
+          const dIdx = (py * iw + px) * 4;
+          const sIdx = (sy * iw + sx) * 4;
+          dBuf[dIdx] = sBuf[sIdx];
+          dBuf[dIdx + 1] = sBuf[sIdx + 1];
+          dBuf[dIdx + 2] = sBuf[sIdx + 2];
+          dBuf[dIdx + 3] = 255;
+        }
+      }
+      context.putImageData(dstData, x, y);
+    }
+
+    function drawCamcorderHud(context, x, y, w, h, slotNum) {
+      context.save();
+      context.font = 'bold 14px "Space Mono", monospace';
+      context.textBaseline = 'top';
+
+      // ● REC merah di kiri atas
+      context.fillStyle = '#ef4444';
+      context.beginPath();
+      context.arc(x + 22, y + 22, 6, 0, Math.PI * 2);
+      context.fill();
+
+      context.fillStyle = '#ffffff';
+      context.shadowColor = 'rgba(0,0,0,0.8)';
+      context.shadowBlur = 4;
+      context.fillText('REC  SP', x + 35, y + 15);
+
+      // Ikon baterai di kanan atas
+      context.strokeStyle = '#ffffff';
+      context.lineWidth = 2;
+      context.strokeRect(x + w - 48, y + 16, 28, 13);
+      context.fillRect(x + w - 20, y + 19, 3, 7);
+      context.fillStyle = '#4ade80';
+      context.fillRect(x + w - 45, y + 19, 20, 7);
+
+      // Timecode MiniDV di kiri bawah
+      context.fillStyle = '#ffffff';
+      context.textBaseline = 'bottom';
+      context.fillText(`00:0${slotNum}:19:26`, x + 18, y + h - 14);
+      context.restore();
     }
 
     // ==========================================
@@ -954,6 +1230,12 @@
         grad.addColorStop(1, '#bae6fd');
         context.fillStyle = grad;
         context.fillRect(0, 0, W, H);
+      } else if (p === 'chameleon') {
+        const grad = context.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, state.chameleonColors[0]);
+        grad.addColorStop(1, state.chameleonColors[1]);
+        context.fillStyle = grad;
+        context.fillRect(0, 0, W, H);
       } else if (p === 'gradient-sunset') {
         const grad = context.createLinearGradient(0, 0, 0, H);
         grad.addColorStop(0, '#fed7aa');
@@ -1055,8 +1337,16 @@
 
           if (state.photos[index]) {
             tCtx.filter = getEffectiveFilterCSS();
-            drawImageCover(tCtx, state.photos[index], x, y, slotW, slotH);
+            const photoIdx = state.motionPhase > 0 && state.photos.length > 1
+              ? (index + state.motionPhase) % state.photos.length
+              : index;
+            drawImageWithLens(tCtx, state.photos[photoIdx], x, y, slotW, slotH);
             tCtx.filter = 'none';
+
+            // Overlay 1998 MiniDV Camcorder HUD
+            if (state.camcorderHud) {
+              drawCamcorderHud(tCtx, x, y, slotW, slotH, index + 1);
+            }
 
             // Efek Vintage Film Grain pada Foto
             if (state.filmGrain) {
@@ -1076,81 +1366,19 @@
                 x + slotW / 2, y + slotH / 2, Math.max(slotW, slotH) * 0.72
               );
               vig.addColorStop(0, 'rgba(0,0,0,0)');
-              vig.addColorStop(1, 'rgba(0,0,0,0.52)');
-              tCtx.fillStyle = vig;
-              tCtx.fillRect(x, y, slotW, slotH);
-            }
-          } else {
-            // Slot Kosong Placeholder
-            tCtx.fillStyle = 'rgba(120, 120, 130, 0.18)';
-            tCtx.fillRect(x, y, slotW, slotH);
-
-            tCtx.fillStyle = 'rgba(120, 120, 130, 0.55)';
-            tCtx.font = 'bold 34px "Plus Jakarta Sans", sans-serif';
-            tCtx.textAlign = 'center';
-            tCtx.textBaseline = 'middle';
-            tCtx.fillText(`#${index + 1}`, x + slotW / 2, y + slotH / 2);
-          }
-          tCtx.restore();
-
-          // Gaya Garis Bingkai Foto
-          tCtx.save();
-          drawRoundedRect(tCtx, x, y, slotW, slotH, state.photoRadius);
-          if (state.photoBorder === 'white') {
-            tCtx.strokeStyle = '#ffffff';
-            tCtx.lineWidth = 6;
-            tCtx.stroke();
-          } else if (state.photoBorder === 'dark') {
-            tCtx.strokeStyle = '#18181b';
-            tCtx.lineWidth = 5;
-            tCtx.stroke();
-          } else if (state.photoBorder === 'double') {
-            tCtx.strokeStyle = '#ffffff';
-            tCtx.lineWidth = 5;
-            tCtx.stroke();
-            tCtx.strokeStyle = 'rgba(24,24,27,0.55)';
-            tCtx.lineWidth = 2;
-            tCtx.stroke();
-          } else {
-            tCtx.strokeStyle = 'rgba(0,0,0,0.08)';
-            tCtx.lineWidth = 2;
-            tCtx.stroke();
-          }
-          tCtx.restore();
-
-          index++;
-        }
-      }
-
-      // 4. Gambar Coret-Coret Bebas (Freehand Doodle)
-      state.doodles.forEach(stroke => {
-        if (!stroke.points || stroke.points.length < 2) return;
-        tCtx.save();
-        tCtx.strokeStyle = stroke.color;
-        tCtx.lineWidth = stroke.size;
-        tCtx.lineCap = 'round';
-        tCtx.lineJoin = 'round';
-        tCtx.beginPath();
-        tCtx.moveTo(stroke.points[0].x * W, stroke.points[0].y * H);
-        for (let i = 1; i < stroke.points.length; i++) {
-          tCtx.lineTo(stroke.points[i].x * W, stroke.points[i].y * H);
-        }
-        tCtx.stroke();
-        tCtx.restore();
-      });
-
-      // 5. Gambar Teks Caption, Tanggal & Stempel Film di Bagian Bawah
+      // 5. Gambar Teks Caption, Tanggal, Stempel Film, Logo & QR Code di Bagian Bawah
       const footerCenterY = H - footerHeight / 2;
       tCtx.save();
       tCtx.fillStyle = state.textColor;
-      tCtx.textAlign = 'center';
+      tCtx.textAlign = state.showQrStamp ? 'left' : 'center';
       tCtx.textBaseline = 'middle';
 
-      const fontSize = state.layout === 'grid2x2' ? 36 : 30;
+      const textAnchorX = state.showQrStamp ? 46 : W / 2;
+      const fontSize = state.layout === 'grid2x2' ? 34 : 28;
       tCtx.font = `bold ${fontSize}px "${state.font}", sans-serif`;
       
       const captionY = state.showDate ? footerCenterY - 18 : footerCenterY - 4;
-      tCtx.fillText(state.caption || 'SNAPSTUDIO.ID', W / 2, captionY);
+      tCtx.fillText(state.caption || 'SNAPSTUDIO.ID', textAnchorX, captionY);
 
       if (state.showDate) {
         const now = new Date();
@@ -1162,7 +1390,7 @@
 
         tCtx.globalAlpha = 0.72;
         tCtx.font = 'bold 20px "Space Mono", monospace';
-        tCtx.fillText(dateStr, W / 2, footerCenterY + 20);
+        tCtx.fillText(dateStr, textAnchorX, footerCenterY + 20);
         tCtx.globalAlpha = 1;
       }
 
@@ -1170,9 +1398,71 @@
       if (state.filmStamp !== 'none') {
         tCtx.globalAlpha = 0.65;
         tCtx.font = 'bold 14px "Space Mono", monospace';
-        tCtx.fillText(`[ ${state.filmStamp} ]`, W / 2, H - 22);
+        tCtx.fillText(`[ ${state.filmStamp} ]`, textAnchorX, H - 22);
+        tCtx.globalAlpha = 1;
+      }
+
+      // Render QR Code Kenangan di Kanan Bawah
+      if (state.showQrStamp && state.qrData.trim()) {
+        const matrix = generateQrMatrix(state.qrData.trim());
+        const qrBoxSize = 104;
+        const modSize = qrBoxSize / matrix.length;
+        const qx = W - 46 - qrBoxSize;
+        const qy = footerCenterY - qrBoxSize / 2;
+
+        tCtx.fillStyle = '#ffffff';
+        tCtx.fillRect(qx - 6, qy - 6, qrBoxSize + 12, qrBoxSize + 12);
+        tCtx.fillStyle = '#18181b';
+        for (let r = 0; r < matrix.length; r++) {
+          for (let c = 0; c < matrix.length; c++) {
+            if (matrix[r][c]) {
+              tCtx.fillRect(qx + c * modSize, qy + r * modSize, Math.ceil(modSize), Math.ceil(modSize));
+            }
+          }
+        }
+      }
+
+      // Render Custom Brand / Event Logo
+      if (state.customLogoImg) {
+        const logoH = 44;
+        const logoW = (state.customLogoImg.width / state.customLogoImg.height) * logoH;
+        const lx = state.showQrStamp ? 46 : (W - logoW) / 2;
+        tCtx.drawImage(state.customLogoImg, lx, 6, logoW, logoH);
       }
       tCtx.restore();
+
+      // Efek Foil Hologram Photocard (K-Pop Iridescent Sheen)
+      if (state.holoFoil) {
+        tCtx.save();
+        const shift = (state.motionPhase * 0.25) % 1;
+        const holoGrad = tCtx.createLinearGradient(0, H * shift, W, H * (1 - shift));
+        holoGrad.addColorStop(0, 'rgba(244, 63, 94, 0.14)');
+        holoGrad.addColorStop(0.25, 'rgba(250, 204, 21, 0.14)');
+        holoGrad.addColorStop(0.5, 'rgba(52, 211, 153, 0.16)');
+        holoGrad.addColorStop(0.75, 'rgba(56, 189, 248, 0.16)');
+        holoGrad.addColorStop(1, 'rgba(192, 132, 252, 0.16)');
+        tCtx.fillStyle = holoGrad;
+        tCtx.fillRect(0, 0, W, H);
+
+        // Kilau bintang prismatik
+        tCtx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+        for (let i = 0; i < 18; i++) {
+          const sx = ((i * 197 + state.motionPhase * 40) % (W - 40)) + 20;
+          const sy = ((i * 311) % (H - 40)) + 20;
+          tCtx.beginPath();
+          tCtx.moveTo(sx, sy - 10);
+          tCtx.lineTo(sx + 3, sy - 3);
+          tCtx.lineTo(sx + 10, sy);
+          tCtx.lineTo(sx + 3, sy + 3);
+          tCtx.lineTo(sx, sy + 10);
+          tCtx.lineTo(sx - 3, sy + 3);
+          tCtx.lineTo(sx - 10, sy);
+          tCtx.lineTo(sx - 3, sy - 3);
+          tCtx.closePath();
+          tCtx.fill();
+        }
+        tCtx.restore();
+      }
 
       // 6. Gambar Stiker Interaktif
       state.stickers.forEach(st => {
@@ -1579,6 +1869,66 @@
     }
 
     // ==========================================
+    // FITUR INOVATIF 7: EKSPOR STRIP ANIMASI BERGERAK (LOOP VIDEO)
+    // ==========================================
+    async function exportAnimatedStrip() {
+      if (state.photos.length < 2) {
+        showToast('Ambil minimal 2 foto terlebih dahulu untuk membuat Strip Animasi!', 'info');
+        return;
+      }
+      if (typeof MediaRecorder === 'undefined') {
+        showToast('Browser Anda tidak mendukung perekaman video strip.', 'info');
+        return;
+      }
+
+      const btn = document.getElementById('btnExportMotionStrip');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ Merender...</span>';
+      showToast('🎬 Membuat video strip bergerak (3 detik)...', 'info');
+
+      const prevSelected = state.selectedStickerId;
+      state.selectedStickerId = null;
+
+      try {
+        const stream = stripCanvas.captureStream(15);
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+
+        const finished = new Promise(resolve => { recorder.onstop = resolve; });
+        recorder.start();
+
+        const totalFrames = 12;
+        for (let f = 0; f < totalFrames; f++) {
+          state.motionPhase = f;
+          renderStripCanvas(true);
+          await sleep(250);
+        }
+
+        recorder.stop();
+        await finished;
+
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `snapstudio-animated-${Date.now()}.webm`;
+        link.click();
+        URL.revokeObjectURL(url);
+        showToast('🎬 Strip Animasi berhasil diunduh!', 'success');
+      } catch (err) {
+        showToast('Gagal membuat video animasi di browser ini.', 'info');
+      } finally {
+        state.motionPhase = 0;
+        state.selectedStickerId = prevSelected;
+        renderStripCanvas(false);
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    // ==========================================
     // 11. EVENT LISTENERS KONTROL STUDIO
     // ==========================================
     // Pilihan Layout
@@ -1684,6 +2034,10 @@
     // Tombol Jepret & Reset & Unduh
     document.getElementById('btnCaptureAuto').addEventListener('click', captureAutoSession);
     document.getElementById('btnCaptureSingle').addEventListener('click', captureSinglePhoto);
+    document.getElementById('btnCaptureClone').addEventListener('click', captureClonePhoto);
+    document.getElementById('btnToggleVoiceShutter').addEventListener('click', toggleVoiceShutter);
+    document.getElementById('btnChameleonSync').addEventListener('click', applyChameleonPalette);
+    document.getElementById('btnExportMotionStrip').addEventListener('click', exportAnimatedStrip);
     document.getElementById('btnRetryCamera').addEventListener('click', startCamera);
     document.getElementById('fileUploadMain').addEventListener('change', handleFileUpload);
     document.getElementById('fileUploadFallback').addEventListener('change', handleFileUpload);
@@ -1982,6 +2336,57 @@
 
     document.getElementById('toggleDateStamp').addEventListener('change', e => {
       state.showDate = e.target.checked;
+      renderStripCanvas(false);
+    });
+
+    // Event Listeners: Foil Hologram, Custom Logo, QR Code, 0.5x Fisheye & Camcorder HUD
+    document.getElementById('toggleHoloFoil').addEventListener('change', e => {
+      state.holoFoil = e.target.checked;
+      renderStripCanvas(false);
+    });
+
+    document.getElementById('inputCustomLogo').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          state.customLogoImg = img;
+          document.getElementById('btnClearLogo').classList.remove('hidden');
+          renderStripCanvas(false);
+          showToast('🏷️ Logo event berhasil dipasang!', 'success');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnClearLogo').addEventListener('click', () => {
+      state.customLogoImg = null;
+      document.getElementById('inputCustomLogo').value = '';
+      document.getElementById('btnClearLogo').classList.add('hidden');
+      renderStripCanvas(false);
+    });
+
+    document.getElementById('toggleQrStamp').addEventListener('change', e => {
+      state.showQrStamp = e.target.checked;
+      document.getElementById('inputQrData').classList.toggle('hidden', !state.showQrStamp);
+      renderStripCanvas(false);
+    });
+
+    document.getElementById('inputQrData').addEventListener('input', e => {
+      state.qrData = e.target.value;
+      renderStripCanvas(false);
+    });
+
+    document.getElementById('toggleFisheye05x').addEventListener('change', e => {
+      state.fisheye05x = e.target.checked;
+      renderStripCanvas(false);
+    });
+
+    document.getElementById('toggleCamcorderHud').addEventListener('change', e => {
+      state.camcorderHud = e.target.checked;
       renderStripCanvas(false);
     });
 
